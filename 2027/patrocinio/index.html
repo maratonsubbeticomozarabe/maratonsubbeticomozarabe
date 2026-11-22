@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossier de Patrocinio | Maratón Subbético Mozárabe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        subbetica: {
+                            navy: '#062744',      /* Azul Marino Profundo */
+                            turquoise: '#1790b1', /* Azul Turquesa / Cerúleo */
+                            sand: '#fee5ce',      /* Crema / Arena Cálida */
+                            white: '#ffffff',     /* Blanco Puro */
+                            navyDark: '#041a2e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animaciones de aparición al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 100ms;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 200ms;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 300ms;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 400ms;
+        }
+
+        .reveal-delay-5 {
+            transition-delay: 500ms;
+        }
+
+        /* Corte diagonal en Hero */
+        .hero-clip {
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+        }
+
+        /* Efecto elevación tarjetas de tarifas */
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px -5px rgba(6, 39, 68, 0.2);
+        }
+
+        /* Carrusel infinito de imágenes */
+        @keyframes carouselScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .carousel-track {
+            display: flex;
+            width: max-content;
+            animation: carouselScroll 28s linear infinite;
+        }
+
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-subbetica-white text-subbetica-navy antialiased overflow-x-hidden selection:bg-subbetica-sand selection:text-subbetica-navy relative">
+
+    <!-- BARRA FLOTANTE REDES SOCIALES -->
+    <aside class="fixed left-3 md:left-5 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-3">
+        <a href="https://www.facebook.com/maratonsubbeticomozarabe" target="_blank" aria-label="Facebook"
+            class="w-10 h-10 md:w-12 md:h-12 bg-subbetica-navy hover:bg-subbetica-turquoise text-white border border-white/20 rounded-full flex items-center justify-center shadow-lg transform hover:scale-110 transition duration-300">
+            <i class="fab fa-facebook-f text-lg md:text-xl"></i>
+        </a>
+        <a href="https://www.instagram.com/maratonsubbeticomozarabe" target="_blank" aria-label="Instagram"
+            class="w-10 h-10 md:w-12 md:h-12 bg-subbetica-turquoise hover:bg-subbetica-navy text-white border border-white/20 rounded-full flex items-center justify-center shadow-lg transform hover:scale-110 transition duration-300">
+            <i class="fab fa-instagram text-lg md:text-xl"></i>
+        </a>
+        <a href="mailto:rsrunningseries@gmail.com" aria-label="Email"
+            class="w-10 h-10 md:w-12 md:h-12 bg-subbetica-sand hover:bg-white text-subbetica-navy border border-subbetica-navy/20 rounded-full flex items-center justify-center shadow-lg transform hover:scale-110 transition duration-300">
+            <i class="fas fa-envelope text-lg md:text-xl"></i>
+        </a>
+        <a href="https://wa.me/+34651533735" target="_blank" aria-label="WhatsApp"
+            class="w-10 h-10 md:w-12 md:h-12 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full flex items-center justify-center shadow-lg transform hover:scale-110 transition duration-300">
+            <i class="fab fa-whatsapp text-lg md:text-xl"></i>
+        </a>
+    </aside>
+
+    <!-- HERO SECTION -->
+    <header
+        class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-subbetica-navyDark via-subbetica-navy to-subbetica-turquoise hero-clip py-16 md:py-0 text-white">
+        <div class="absolute inset-0 z-0">
+            <div class="hidden lg:block absolute right-0 top-0 w-1/2 h-full bg-cover bg-center opacity-20"
+                style="background-image: url('https://placehold.co/1000x1200/062744/1790b1?text=Subbetica+Cordobesa');">
+            </div>
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-subbetica-navy via-subbetica-navy/95 to-subbetica-navy/70">
+            </div>
+        </div>
+
+        <div
+            class="container mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-12 items-center pl-16 lg:pl-6">
+            <div class="text-left reveal">
+                <div
+                    class="inline-block bg-subbetica-sand text-subbetica-navy font-black px-4 py-1.5 rounded-full mb-6 text-xs md:text-sm uppercase tracking-wider shadow-md">
+                    Camino Mozárabe · Vía Verde · Subbética Cordobesa
+                </div>
+                <h1
+                    class="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black uppercase leading-tight mb-6 text-white drop-shadow-md">
+                    Patrocina y<br>haz visible<br><span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-subbetica-sand via-white to-subbetica-turquoise">tu
+                        marca</span>
+                </h1>
+                <p
+                    class="text-lg md:text-2xl text-subbetica-sand/90 font-semibold mb-8 md:mb-10 border-l-4 border-subbetica-turquoise pl-4">
+                    Únete a la carrera que recorre el Camino Mozárabede Santiago por el corazón de la Subbética Cordobesa.
+                    Encinas Reales | Lucena | Cabra | Doña Mencía
+                </p>
+                <div
+                    class="inline-block bg-subbetica-turquoise text-white font-bold px-5 py-2 rounded-full mb-8 text-xs md:text-sm uppercase tracking-wider shadow-md">
+                    <i class="far fa-calendar-alt mr-2"></i> 10 Abril 2027
+                </div>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#tarifas"
+                        class="bg-subbetica-sand text-subbetica-navy font-black uppercase tracking-wider py-3.5 md:py-4 px-6 md:px-8 rounded-xl hover:bg-white transition duration-300 shadow-lg text-sm md:text-base">
+                        Ver Planes
+                    </a>
+                    <a href="#impacto"
+                        class="border-2 border-subbetica-turquoise bg-subbetica-navy/40 text-white font-bold uppercase tracking-wider py-3.5 md:py-4 px-6 md:px-8 rounded-xl hover:bg-subbetica-turquoise hover:text-white transition duration-300 text-sm md:text-base">
+                        Descubrir Más
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex justify-center items-center reveal reveal-delay-2 mt-6 lg:mt-0">
+                <div class="relative group max-w-xs sm:max-w-md lg:max-w-lg">
+                    <div
+                        class="absolute -inset-1.5 bg-gradient-to-r from-subbetica-turquoise to-subbetica-sand rounded-2xl blur opacity-45 group-hover:opacity-85 transition duration-500">
+                    </div>
+                    <!-- Imagen original: promo-patrocinio.webp -->
+                    <img src="promo-patrocinio.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x800/062744/fee5ce?text=MARATON%0ASUBBETICO%0AMOZARABE%0A%0ADossier+Oficial';"
+                        alt="Cartel Oficial Maratón Subbético Mozárabe"
+                        class="relative rounded-2xl shadow-2xl border-4 border-subbetica-sand/40 transform rotate-1 hover:rotate-0 transition duration-500 max-h-[50vh] sm:max-h-[65vh] lg:max-h-[75vh] w-auto object-contain mx-auto">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SOPORTES Y GALERÍA (CON BOTÓN E INTERACTIVIDAD DE MODALES) -->
+    <section class="py-24 bg-white relative text-subbetica-navy" id="soportes">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-black uppercase mb-4 text-subbetica-navy">Soportes para tu <span
+                        class="text-subbetica-turquoise">Marca</span></h2>
+                <div class="w-24 h-1.5 bg-subbetica-turquoise mx-auto rounded-full"></div>
+                <p class="mt-6 text-subbetica-navy/80 max-w-2xl mx-auto text-lg">Visualiza dónde estará presente tu
+                    logotipo a lo largo del recorrido y en los puntos neurálgicos de la carrera. Haz clic en cada
+                    soporte para ver los detalles.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <!-- Tarjeta 1: Prendas Oficiales -->
+                <div
+                    class="group relative overflow-hidden rounded-2xl bg-subbetica-sand/30 aspect-[4/5] reveal border border-subbetica-navy/10 shadow-md flex flex-col justify-end p-5 transition-all hover:shadow-xl">
+                    <!-- Imagen original: merchandasing.webp -->
+                    <img src="merchandasing.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/500x650/062744/1790b1?text=Prendas+Oficiales';"
+                        alt="Camiseta y Sudadera"
+                        class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition duration-500 z-10">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-subbetica-navy via-subbetica-navy/50 to-transparent z-20">
+                    </div>
+                    <div class="relative z-30 text-white flex flex-col h-full justify-between">
+                        <span
+                            class="bg-subbetica-turquoise text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase w-max shadow">Textil</span>
+                        <div>
+                            <h4 class="font-black uppercase text-base md:text-lg mb-1">Prendas Oficiales</h4>
+                            <p class="text-subbetica-sand text-xs font-medium mb-4">Camiseta finisher y sudadera</p>
+                            <button onclick="openModal('modal-prendas')"
+                                class="w-full bg-subbetica-sand hover:bg-white text-subbetica-navy text-xs font-black uppercase py-2.5 px-3 rounded-xl shadow-lg transition duration-300 flex items-center justify-center gap-1.5">
+                                <i class="fas fa-eye text-xs"></i> Descubre dónde irá tu logo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Trofeos -->
+                <div
+                    class="group relative overflow-hidden rounded-2xl bg-subbetica-sand/30 aspect-[4/5] reveal reveal-delay-1 border border-subbetica-navy/10 shadow-md flex flex-col justify-end p-5 transition-all hover:shadow-xl">
+                    <!-- Imagen original: trofeos.webp -->
+                    <img src="trofeos.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/500x650/1790b1/ffffff?text=Trofeos+Oficiales';"
+                        alt="Trofeos"
+                        class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition duration-500 z-10">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-subbetica-navy via-subbetica-navy/50 to-transparent z-20">
+                    </div>
+                    <div class="relative z-30 text-white flex flex-col h-full justify-between">
+                        <span
+                            class="bg-subbetica-navy border border-subbetica-sand/40 text-subbetica-sand text-[10px] font-bold px-2.5 py-1 rounded-full uppercase w-max shadow">Premios</span>
+                        <div>
+                            <h4 class="font-black uppercase text-base md:text-lg mb-1">Trofeos</h4>
+                            <p class="text-subbetica-sand text-xs font-medium mb-4">Placas conmemorativas</p>
+                            <button onclick="openModal('modal-trofeos')"
+                                class="w-full bg-subbetica-sand hover:bg-white text-subbetica-navy text-xs font-black uppercase py-2.5 px-3 rounded-xl shadow-lg transition duration-300 flex items-center justify-center gap-1.5">
+                                <i class="fas fa-eye text-xs"></i> Descubre dónde irá tu logo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Arco de Meta -->
+                <div
+                    class="group relative overflow-hidden rounded-2xl bg-subbetica-sand/30 aspect-[4/5] reveal reveal-delay-2 border border-subbetica-navy/10 shadow-md flex flex-col justify-end p-5 transition-all hover:shadow-xl">
+                    <!-- Imagen original: arco.webp -->
+                    <img src="arco.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/500x650/062744/fee5ce?text=Arco+de+Meta';"
+                        alt="Arco de Meta"
+                        class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition duration-500 z-10">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-subbetica-navy via-subbetica-navy/50 to-transparent z-20">
+                    </div>
+                    <div class="relative z-30 text-white flex flex-col h-full justify-between">
+                        <span
+                            class="bg-subbetica-turquoise text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase w-max shadow">Estructura</span>
+                        <div>
+                            <h4 class="font-black uppercase text-base md:text-lg mb-1">Arco de Meta</h4>
+                            <p class="text-subbetica-sand text-xs font-medium mb-4">Físico y retransmisión</p>
+                            <button onclick="openModal('modal-arco')"
+                                class="w-full bg-subbetica-sand hover:bg-white text-subbetica-navy text-xs font-black uppercase py-2.5 px-3 rounded-xl shadow-lg transition duration-300 flex items-center justify-center gap-1.5">
+                                <i class="fas fa-eye text-xs"></i> Descubre dónde irá tu logo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Dorsales -->
+                <div
+                    class="group relative overflow-hidden rounded-2xl bg-subbetica-sand/30 aspect-[4/5] reveal reveal-delay-3 border border-subbetica-navy/10 shadow-md flex flex-col justify-end p-5 transition-all hover:shadow-xl">
+                    <!-- Imagen original: dorsal.webp -->
+                    <img src="dorsal.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/500x650/1790b1/062744?text=Dorsal+Oficial';"
+                        alt="Dorsales"
+                        class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition duration-500 z-10">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-subbetica-navy via-subbetica-navy/50 to-transparent z-20">
+                    </div>
+                    <div class="relative z-30 text-white flex flex-col h-full justify-between">
+                        <span
+                            class="bg-subbetica-navy border border-subbetica-turquoise text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase w-max shadow">Competición</span>
+                        <div>
+                            <h4 class="font-black uppercase text-base md:text-lg mb-1">Dorsales</h4>
+                            <p class="text-subbetica-sand text-xs font-medium mb-4">En pecho de corredores</p>
+                            <button onclick="openModal('modal-dorsales')"
+                                class="w-full bg-subbetica-sand hover:bg-white text-subbetica-navy text-xs font-black uppercase py-2.5 px-3 rounded-xl shadow-lg transition duration-300 flex items-center justify-center gap-1.5">
+                                <i class="fas fa-eye text-xs"></i> Descubre dónde irá tu logo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5: Photocall -->
+                <div
+                    class="group relative overflow-hidden rounded-2xl bg-subbetica-sand/30 aspect-[4/5] reveal reveal-delay-4 border border-subbetica-navy/10 shadow-md flex flex-col justify-end p-5 transition-all hover:shadow-xl">
+                    <!-- Imagen original: photocall.webp -->
+                    <img src="photocall.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/500x650/062744/1790b1?text=Photocall+y+Podio';"
+                        alt="Photocall"
+                        class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition duration-500 z-10">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-subbetica-navy via-subbetica-navy/50 to-transparent z-20">
+                    </div>
+                    <div class="relative z-30 text-white flex flex-col h-full justify-between">
+                        <span
+                            class="bg-subbetica-turquoise text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase w-max shadow">Prensa</span>
+                        <div>
+                            <h4 class="font-black uppercase text-base md:text-lg mb-1">Photocall</h4>
+                            <p class="text-subbetica-sand text-xs font-medium mb-4">Podio y entrevistas</p>
+                            <button onclick="openModal('modal-photocall')"
+                                class="w-full bg-subbetica-sand hover:bg-white text-subbetica-navy text-xs font-black uppercase py-2.5 px-3 rounded-xl shadow-lg transition duration-300 flex items-center justify-center gap-1.5">
+                                <i class="fas fa-eye text-xs"></i> Descubre dónde irá tu logo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VENTANAS MODALES (POPUPS) -->
+    <!-- MODAL 1: PRENDAS OFICIALES -->
+    <div id="modal-prendas"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-subbetica-navy/85 p-4 backdrop-blur-sm">
+        <div
+            class="relative w-full max-w-3xl rounded-2xl bg-white p-6 shadow-2xl md:p-8 border-t-8 border-subbetica-turquoise">
+            <button onclick="closeModal('modal-prendas')"
+                class="absolute right-4 top-4 text-subbetica-navy/50 hover:text-subbetica-navy text-2xl transition"><i
+                    class="fas fa-times"></i></button>
+            <h3 class="text-2xl font-black uppercase text-subbetica-navy mb-2">Prendas Oficiales: Ubicación de tu Logo
+            </h3>
+            <p class="text-subbetica-navy/75 text-sm mb-6">Selecciona una prenda oficial de la Maratón Subbético
+                Mozárabe para ver el espacio reservado para tu marca:</p>
+
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-subbetica-navy/10 pb-4">
+                <button onclick="switchPrendaTab('camiseta-delantera')" id="btn-camiseta-delantera"
+                    class="px-4 py-2 rounded-xl font-bold text-sm bg-subbetica-turquoise text-white transition shadow-sm">Camiseta
+                    (Delantera)</button>
+                <button onclick="switchPrendaTab('camiseta-trasera')" id="btn-camiseta-trasera"
+                    class="px-4 py-2 rounded-xl font-bold text-sm bg-subbetica-sand/40 text-subbetica-navy hover:bg-subbetica-sand transition">Camiseta
+                    (Trasera)</button>
+                <button onclick="switchPrendaTab('sudadera-delantera')" id="btn-sudadera-delantera"
+                    class="px-4 py-2 rounded-xl font-bold text-sm bg-subbetica-sand/40 text-subbetica-navy hover:bg-subbetica-sand transition">Sudadera
+                    (Delantera)</button>
+                <button onclick="switchPrendaTab('sudadera-trasera')" id="btn-sudadera-trasera"
+                    class="px-4 py-2 rounded-xl font-bold text-sm bg-subbetica-sand/40 text-subbetica-navy hover:bg-subbetica-sand transition">Sudadera
+                    (Trasera)</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 items-center">
+                <div
+                    class="bg-subbetica-sand/25 rounded-xl p-4 flex items-center justify-center border border-subbetica-navy/10 h-64">
+                    <!-- Imagen original: merchandasing.webp -->
+                    <img id="prenda-img" src="merchandasing.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x400/062744/fee5ce?text=Camiseta+Delantera';"
+                        alt="Prenda Oficial" class="max-h-full object-contain rounded-lg shadow-sm">
+                </div>
+                <div>
+                    <h4 id="prenda-titulo" class="text-xl font-bold text-subbetica-navy mb-2">Camiseta Técnica - Vista
+                        Delantera</h4>
+                    <p id="prenda-desc" class="text-subbetica-navy/80 text-sm mb-4">En la parte frontal de la camiseta
+                        técnica oficial se sitúa el logotipo de los patrocinadores principales (Exclusive y Premium) en
+                        el pecho, garantizando máxima visibilidad en salida y meta.</p>
+                    <div
+                        class="bg-subbetica-sand/60 border-l-4 border-subbetica-navy p-3 rounded-r-lg text-xs text-subbetica-navy font-semibold">
+                        <i class="fas fa-info-circle mr-1 text-subbetica-turquoise"></i> *Tamaño y ubicación según plan
+                        seleccionado.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: TROFEOS -->
+    <div id="modal-trofeos"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-subbetica-navy/85 p-4 backdrop-blur-sm">
+        <div
+            class="relative w-full max-w-2xl rounded-2xl bg-white p-6 shadow-2xl md:p-8 border-t-8 border-subbetica-turquoise">
+            <button onclick="closeModal('modal-trofeos')"
+                class="absolute right-4 top-4 text-subbetica-navy/50 hover:text-subbetica-navy text-2xl transition"><i
+                    class="fas fa-times"></i></button>
+            <h3 class="text-2xl font-black uppercase text-subbetica-navy mb-2">Trofeos Oficiales</h3>
+            <div
+                class="bg-subbetica-sand/25 rounded-xl p-4 flex items-center justify-center border border-subbetica-navy/10 h-56 mb-4">
+                <!-- Imagen original: trofeo.webp -->
+                <img src="trofeo.webp"
+                    onerror="this.onerror=null;this.src='https://placehold.co/500x350/062744/fee5ce?text=Trofeo+Subbetico+Mozarabe';"
+                    alt="Trofeos" class="max-h-full object-contain rounded-lg">
+            </div>
+            <p class="text-subbetica-navy/80 text-sm mb-4">Los trofeos conmemorativos inspirados en el patrimonio
+                histórico del Camino Mozárabe y las Sierras Subbéticas llevan una placa personalizada con el logotipo de
+                los patrocinadores principales.</p>
+            <div
+                class="bg-subbetica-sand/60 border-l-4 border-subbetica-navy p-3 rounded-r-lg text-xs text-subbetica-navy font-semibold">
+                <i class="fas fa-info-circle mr-1 text-subbetica-turquoise"></i> Tu logotipo grabado en la placa frontal
+                del trofeo oficial.
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: ARCO DE META -->
+    <div id="modal-arco"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-subbetica-navy/85 p-4 backdrop-blur-sm">
+        <div
+            class="relative w-full max-w-2xl rounded-2xl bg-white p-6 shadow-2xl md:p-8 border-t-8 border-subbetica-turquoise">
+            <button onclick="closeModal('modal-arco')"
+                class="absolute right-4 top-4 text-subbetica-navy/50 hover:text-subbetica-navy text-2xl transition"><i
+                    class="fas fa-times"></i></button>
+            <h3 class="text-2xl font-black uppercase text-subbetica-navy mb-2">Arco de Meta Físico y Digital</h3>
+            <div
+                class="bg-subbetica-sand/25 rounded-xl p-4 flex items-center justify-center border border-subbetica-navy/10 h-56 mb-4 overflow-hidden gap-4">
+                <!-- Imagen original: arco.webp -->
+                <img src="arco.webp"
+                    onerror="this.onerror=null;this.src='https://placehold.co/450x300/062744/1790b1?text=Arco+de+Meta+Oficial';"
+                    alt="Arco de Meta" class="max-h-full object-contain rounded-lg">
+            </div>
+            <p class="text-subbetica-navy/80 text-sm mb-4">El arco de meta es el punto más fotografiado de toda la
+                jornada. Tu marca lucirá en los pilares y dintel superior tanto en el arco físico como en la pantalla
+                digital de meta.</p>
+            <div
+                class="bg-subbetica-sand/60 border-l-4 border-subbetica-navy p-3 rounded-r-lg text-xs text-subbetica-navy font-semibold">
+                <i class="fas fa-info-circle mr-1 text-subbetica-turquoise"></i> Visibilidad garantizada en cada llegada
+                a meta y fotografías oficiales.
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: DORSALES -->
+    <div id="modal-dorsales"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-subbetica-navy/85 p-4 backdrop-blur-sm">
+        <div
+            class="relative w-full max-w-2xl rounded-2xl bg-white p-6 shadow-2xl md:p-8 border-t-8 border-subbetica-turquoise">
+            <button onclick="closeModal('modal-dorsales')"
+                class="absolute right-4 top-4 text-subbetica-navy/50 hover:text-subbetica-navy text-2xl transition"><i
+                    class="fas fa-times"></i></button>
+            <h3 class="text-2xl font-black uppercase text-subbetica-navy mb-2">Dorsales Oficiales de Carrera</h3>
+            <div
+                class="bg-subbetica-sand/25 rounded-xl p-4 flex items-center justify-center border border-subbetica-navy/10 h-56 mb-4">
+                <!-- Imagen original: dorsal.webp -->
+                <img src="dorsal.webp"
+                    onerror="this.onerror=null;this.src='https://placehold.co/450x300/1790b1/ffffff?text=Dorsal+Oficial+Corredor';"
+                    alt="Dorsales" class="max-h-full object-contain rounded-lg">
+            </div>
+            <p class="text-subbetica-navy/80 text-sm mb-4">Cada corredor porta el dorsal en el pecho durante toda la
+                travesía por la Subbética, apareciendo en el 100% de las instantáneas individuales de acción y llegada.
+            </p>
+            <div
+                class="bg-subbetica-sand/60 border-l-4 border-subbetica-navy p-3 rounded-r-lg text-xs text-subbetica-navy font-semibold">
+                <i class="fas fa-info-circle mr-1 text-subbetica-turquoise"></i> Tu logotipo ubicado en la cabecera
+                superior de todos los dorsales.
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: PHOTOCALL -->
+    <div id="modal-photocall"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-subbetica-navy/85 p-4 backdrop-blur-sm">
+        <div
+            class="relative w-full max-w-2xl rounded-2xl bg-white p-6 shadow-2xl md:p-8 border-t-8 border-subbetica-turquoise">
+            <button onclick="closeModal('modal-photocall')"
+                class="absolute right-4 top-4 text-subbetica-navy/50 hover:text-subbetica-navy text-2xl transition"><i
+                    class="fas fa-times"></i></button>
+            <h3 class="text-2xl font-black uppercase text-subbetica-navy mb-2">Photocall y Podio</h3>
+            <div
+                class="bg-subbetica-sand/25 rounded-xl p-4 flex items-center justify-center border border-subbetica-navy/10 h-56 mb-4">
+                <!-- Imagen original: photocall.webp -->
+                <img src="photocall.webp"
+                    onerror="this.onerror=null;this.src='https://placehold.co/500x300/062744/fee5ce?text=Photocall+Prensa+y+Podio';"
+                    alt="Photocall" class="max-h-full object-contain rounded-lg">
+            </div>
+            <p class="text-subbetica-navy/80 text-sm mb-4">Trasera institucional para entrevistas a ganadores, medios de
+                comunicación y entrega oficial de trofeos con patrón repetitivo de marcas patrocinadoras.</p>
+            <div
+                class="bg-subbetica-sand/60 border-l-4 border-subbetica-navy p-3 rounded-r-lg text-xs text-subbetica-navy font-semibold">
+                <i class="fas fa-info-circle mr-1 text-subbetica-turquoise"></i> Máxima exposición mediática en prensa
+                deportiva y redes sociales.
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT DE MODALES Y PESTAÑAS -->
+    <script>
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        window.onclick = function (event) {
+            if (event.target.classList.contains('fixed') && event.target.classList.contains('bg-subbetica-navy/85')) {
+                event.target.classList.remove('flex');
+                event.target.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function switchPrendaTab(tipo) {
+            const img = document.getElementById('prenda-img');
+            const titulo = document.getElementById('prenda-titulo');
+            const desc = document.getElementById('prenda-desc');
+
+            const btnCamDel = document.getElementById('btn-camiseta-delantera');
+            const btnCamTras = document.getElementById('btn-camiseta-trasera');
+            const btnSudDel = document.getElementById('btn-sudadera-delantera');
+            const btnSudTras = document.getElementById('btn-sudadera-trasera');
+
+            [btnCamDel, btnCamTras, btnSudDel, btnSudTras].forEach(b => {
+                b.className = "px-4 py-2 rounded-xl font-bold text-sm bg-subbetica-sand/40 text-subbetica-navy hover:bg-subbetica-sand transition";
+            });
+
+            if (tipo === 'camiseta-delantera') {
+                btnCamDel.className = "px-4 py-2 rounded-xl font-bold text-sm bg-subbetica-turquoise text-white transition shadow-sm";
+                img.onerror = function () { this.onerror = null; this.src = 'https://placehold.co/400x400/062744/fee5ce?text=Camiseta+Delantera'; };
+                img.src = "camiseta-delantera.webp";
+                titulo.innerText = "Camiseta Técnica - Vista Delantera";
+                desc.innerText = "En la parte frontal de la camiseta oficial de la Maratón Subbético Mozárabe se sitúa el logotipo de tu marca ofreciendo máxima presencia visual.";
+            } else if (tipo === 'camiseta-trasera') {
+                btnCamTras.className = "px-4 py-2 rounded-xl font-bold text-sm bg-subbetica-turquoise text-white transition shadow-sm";
+                img.onerror = function () { this.onerror = null; this.src = 'https://placehold.co/400x400/1790b1/ffffff?text=Camiseta+Trasera'; };
+                img.src = "camiseta-trasera.webp";
+                titulo.innerText = "Camiseta Técnica - Vista Trasera";
+                desc.innerText = "En la espalda se distribuyen de forma equilibrada los logotipos de patrocinadores, perfectamente visibles durante todo el recorrido por la sierra.";
+            } else if (tipo === 'sudadera-delantera') {
+                btnSudDel.className = "px-4 py-2 rounded-xl font-bold text-sm bg-subbetica-turquoise text-white transition shadow-sm";
+                img.onerror = function () { this.onerror = null; this.src = 'https://placehold.co/400x400/062744/1790b1?text=Sudadera+Delantera'; };
+                img.src = "sudadera-delantera.webp";
+                titulo.innerText = "Sudadera Finisher - Vista Delantera";
+                desc.innerText = "Prenda conmemorativa de uso cotidiano para los corredores, prolongando la visibilidad de tu marca durante todo el año.";
+            } else if (tipo === 'sudadera-trasera') {
+                btnSudTras.className = "px-4 py-2 rounded-xl font-bold text-sm bg-subbetica-turquoise text-white transition shadow-sm";
+                img.onerror = function () { this.onerror = null; this.src = 'https://placehold.co/400x400/fee5ce/062744?text=Sudadera+Trasera'; };
+                img.src = "sudadera-trasera.webp";
+                titulo.innerText = "Sudadera Finisher - Vista Trasera";
+                desc.innerText = "Diseño exclusivo en espalda con la identidad del Camino Mozárabe y los logotipos de los patrocinadores oficiales.";
+            }
+        }
+    </script>
+
+    <!-- PROYECCIÓN E IMPACTO ECONÓMICO -->
+    <section class="py-20 bg-subbetica-navy text-white relative" id="impacto">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-black uppercase text-white mb-4">Proyección e <span
+                        class="text-subbetica-sand">Impacto</span></h2>
+                <div class="w-24 h-1.5 bg-subbetica-turquoise mx-auto rounded-full"></div>
+                <p class="mt-6 text-subbetica-sand/90 max-w-2xl mx-auto text-lg">Una prueba deportiva que dinamiza los
+                    municipios de la Subbética Cordobesa y pone en valor el patrimonio histórico del Camino Mozárabe de Santiago y la Via Verde del Aceite.
+                </p>
+                <!-- Imagen original: impacto-2025.webp -->
+                <img src="impacto-2025.webp"
+                    onerror="this.onerror=null;this.src='https://placehold.co/900x360/041a2e/fee5ce?text=IMPACTO+ECONOMICO+Y+TURISTICO+EN+LA+SUBBETICA';"
+                    alt="Resumen de Impacto Maratón Subbético Mozárabe"
+                    class="relative rounded-2xl shadow-2xl border-4 border-subbetica-turquoise/40 w-auto max-w-full object-contain mx-auto mt-8">
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 mb-24 items-stretch">
+                <!-- CARD 1 -->
+                <div
+                    class="bg-white text-subbetica-navy p-6 md:p-8 rounded-2xl border border-subbetica-sand shadow-xl reveal hover:border-subbetica-turquoise transition duration-300 flex flex-col justify-between h-full">
+                    <div>
+                        <div
+                            class="w-16 h-16 bg-subbetica-sand/50 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-chart-line text-3xl text-subbetica-navy"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold uppercase mb-3 text-center text-subbetica-navy">Impacto Económico
+                        </h3>
+                        <p class="text-subbetica-navy/75 text-sm mb-6 text-center min-h-[48px]">
+                            Retorno directo en alojamientos rurales, gastronomía local y comercio de toda la comarca
+                            durante el fin de semana.
+                        </p>
+                    </div>
+                    <div class="space-y-3 text-sm mt-auto">
+                        <div
+                            class="bg-subbetica-sand/40 p-3 rounded-xl border-l-4 border-subbetica-turquoise flex justify-between items-center">
+                            <span class="font-bold text-subbetica-navy/80">2024</span><span
+                                class="text-base font-black text-subbetica-navy">+100.000 €</span></div>
+                        <div
+                            class="bg-subbetica-sand/40 p-3 rounded-xl border-l-4 border-subbetica-turquoise flex justify-between items-center">
+                            <span class="font-bold text-subbetica-navy/80">2025</span><span
+                                class="text-base font-black text-subbetica-navy">+340.000 €</span></div>
+                        <div
+                            class="bg-subbetica-sand/65 p-3 rounded-xl border-l-4 border-subbetica-turquoise flex justify-between items-center">
+                            <span class="font-bold text-subbetica-turquoise">2026</span><span
+                                class="text-base font-black text-subbetica-turquoise">xxxx</span></div>
+                        <div
+                            class="bg-subbetica-navy text-white p-3 rounded-xl border-l-4 border-subbetica-sand flex justify-between items-center">
+                            <span class="font-bold">2027</span><span
+                                class="text-base font-black text-subbetica-sand">XXXXXX€</span></div>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div
+                    class="bg-white text-subbetica-navy p-6 md:p-8 rounded-2xl border border-subbetica-sand shadow-xl reveal reveal-delay-1 hover:border-subbetica-turquoise transition duration-300 flex flex-col justify-between h-full">
+                    <div>
+                        <div
+                            class="w-16 h-16 bg-subbetica-turquoise/15 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-map-marked-alt text-3xl text-subbetica-turquoise"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold uppercase mb-3 text-center text-subbetica-navy">Turismo Deportivo
+                        </h3>
+                        <p class="text-subbetica-navy/75 text-sm mb-6 text-center min-h-[48px]">
+                            Corredores y acompañantes de toda España descubren el camino histórico entre olivares y las
+                            sierras Subbéticas.
+                        </p>
+                        <div class="border-t border-subbetica-navy/10 pt-5 mb-5"></div>
+                    </div>
+                    <div class="space-y-4 mt-auto">
+                        <div
+                            class="bg-subbetica-sand/30 p-4 rounded-xl border border-subbetica-navy/10 flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-subbetica-navy rounded-full flex items-center justify-center text-subbetica-sand text-xl flex-shrink-0">
+                                <i class="fas fa-hotel"></i></div>
+                            <div>
+                                <div class="text-3xl font-black text-subbetica-navy">+650</div>
+                                <div class="text-xs text-subbetica-navy/70 uppercase font-semibold">Pernoctaciones</div>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-subbetica-sand/30 p-4 rounded-xl border border-subbetica-navy/10 flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-subbetica-turquoise rounded-full flex items-center justify-center text-white text-xl flex-shrink-0">
+                                <i class="fas fa-users"></i></div>
+                            <div>
+                                <div class="text-3xl font-black text-subbetica-navy">745</div>
+                                <div class="text-xs text-subbetica-navy/70 uppercase font-semibold">Participantes 2026</div>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-subbetica-sand/30 p-4 rounded-xl border border-subbetica-navy/10 flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-subbetica-sand rounded-full flex items-center justify-center text-subbetica-navy text-xl flex-shrink-0">
+                                <i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <div class="text-3xl font-black text-subbetica-navy">+650</div>
+                                <div class="text-xs text-subbetica-navy/70 uppercase font-semibold">Visitantes foráneos
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div
+                    class="bg-white text-subbetica-navy p-6 md:p-8 rounded-2xl border border-subbetica-sand shadow-xl reveal reveal-delay-2 hover:border-subbetica-turquoise transition duration-300 flex flex-col justify-between h-full">
+                    <div>
+                        <div
+                            class="w-16 h-16 bg-subbetica-sand/50 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-bullhorn text-3xl text-subbetica-navy"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold uppercase mb-3 text-center text-subbetica-navy">Proyección
+                            Mediática</h3>
+                        <p class="text-subbetica-navy/75 text-sm mb-6 text-center min-h-[48px]">
+                            Difusión continua en prensa autonómica, revistas especializadas y canales digitales con alto
+                            engagement.
+                        </p>
+                        <div class="border-t border-subbetica-navy/10 pt-5 mb-5"></div>
+                    </div>
+                    <div class="space-y-3.5 mt-auto">
+                        <a href="https://www.instagram.com/maratonsubbeticomozarabe" target="_blank"
+                            class="bg-subbetica-sand/25 p-3.5 rounded-xl border border-subbetica-navy/10 hover:border-subbetica-turquoise transition flex items-center justify-between group">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 bg-subbetica-turquoise rounded-full flex items-center justify-center text-white text-lg flex-shrink-0">
+                                    <i class="fab fa-instagram"></i></div>
+                                <div>
+                                    <div class="text-xl font-black text-subbetica-navy">+3.5K</div>
+                                    <div class="text-[11px] text-subbetica-navy/70 uppercase font-semibold">Comunidad
+                                        Instagram</div>
+                                </div>
+                            </div>
+                            <i
+                                class="fas fa-external-link-alt text-subbetica-navy/40 group-hover:text-subbetica-turquoise transition text-xs"></i>
+                        </a>
+                        <a href="https://www.facebook.com/maratonsubbeticomozarabe" target="_blank"
+                            class="bg-subbetica-sand/25 p-3.5 rounded-xl border border-subbetica-navy/10 hover:border-subbetica-turquoise transition flex items-center justify-between group">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 bg-subbetica-navy rounded-full flex items-center justify-center text-white text-lg flex-shrink-0">
+                                    <i class="fab fa-facebook-f"></i></div>
+                                <div>
+                                    <div class="text-xl font-black text-subbetica-navy">+1.7K</div>
+                                    <div class="text-[11px] text-subbetica-navy/70 uppercase font-semibold">Seguidores
+                                        Facebook</div>
+                                </div>
+                            </div>
+                            <i
+                                class="fas fa-external-link-alt text-subbetica-navy/40 group-hover:text-subbetica-turquoise transition text-xs"></i>
+                        </a>
+                        <div
+                            class="bg-subbetica-sand/25 p-3.5 rounded-xl border border-subbetica-navy/10 flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 bg-subbetica-sand rounded-full flex items-center justify-center text-subbetica-navy text-lg flex-shrink-0">
+                                <i class="fas fa-eye"></i></div>
+                            <div>
+                                <div class="text-xl font-black text-subbetica-navy">+400K</div>
+                                <div class="text-[11px] text-subbetica-navy/70 uppercase font-semibold">Alcance
+                                    audiovisual</div>
+                            </div>
+                        </div>
+                        <a href="https://maratonsubbeticomozarabe.com"
+                            class="bg-subbetica-sand/25 p-3.5 rounded-xl border border-subbetica-navy/10 hover:border-subbetica-turquoise transition flex items-center justify-between group">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 bg-subbetica-turquoise/20 rounded-full flex items-center justify-center text-subbetica-navy text-lg flex-shrink-0">
+                                    <i class="fas fa-globe"></i></div>
+                                <div>
+                                    <div class="text-xl font-black text-subbetica-navy">+20K</div>
+                                    <div class="text-[11px] text-subbetica-navy/70 uppercase font-semibold">Visitas web
+                                        anuales</div>
+                                </div>
+                            </div>
+                            <i
+                                class="fas fa-external-link-alt text-subbetica-navy/40 group-hover:text-subbetica-turquoise transition text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HISTÓRICO Y CRECIMIENTO TIMELINE -->
+            <div class="mt-20">
+                <div class="text-center mb-12 reveal">
+                    <h3 class="text-3xl font-black uppercase text-white mb-2">Histórico y <span
+                            class="text-subbetica-sand">Crecimiento</span></h3>
+                    <p class="text-subbetica-sand/85 max-w-2xl mx-auto">Consolidación constante como cita imprescindible
+                        del calendario andaluz de carreras de larga distancia y prueba recomendada para la preparación de los 101 Km de Ronda</p>
+                </div>
+                <div class="relative max-w-7xl mx-auto">
+                    <div class="hidden lg:block absolute top-10 left-0 right-0 h-1 bg-subbetica-turquoise/40 z-0"></div>
+                    <div class="lg:hidden absolute left-4 top-0 bottom-0 w-1 bg-subbetica-turquoise/40 z-0"></div>
+                    <div class="grid grid-cols-1 lg:grid-cols-6 gap-6 relative z-10">
+                        <!-- 2023 -->
+                        <div class="relative pl-12 lg:pl-0 reveal">
+                            <div
+                                class="absolute left-4 lg:left-1/2 lg:top-10 w-4 h-4 rounded-full bg-subbetica-sand border-4 border-subbetica-navy z-10 transform -translate-x-1/2 lg:-translate-y-1/2 mt-1.5 lg:mt-0">
+                            </div>
+                            <div
+                                class="lg:mt-20 bg-white text-subbetica-navy p-4 rounded-xl border border-subbetica-sand shadow-md hover:border-subbetica-turquoise transition h-full flex flex-col">
+                                <div class="flex items-center gap-2 mb-1 justify-start lg:justify-center"><i
+                                        class="fas fa-mountain text-subbetica-turquoise"></i><span
+                                        class="text-xl font-black text-subbetica-navy">2023</span></div>
+                                <div class="text-subbetica-navy/60 text-xs font-bold uppercase mb-2 lg:text-center">
+                                    Primera Edición</div>
+                                <div class="text-lg font-black text-subbetica-navy mb-3 lg:text-center">92 <span
+                                        class="text-xs font-normal text-subbetica-navy/60 block lg:inline">Participantes</span>
+                                </div>
+                                <div class="text-lg font-black text-subbetica-navy mb-3 lg:text-center">40% <span
+                                        class="text-xs font-normal text-subbetica-navy/60 block lg:inline">No
+                                        residentes</span></div>
+                            </div>
+                        </div>
+                        <!-- 2024 -->
+                        <div class="relative pl-12 lg:pl-0 reveal reveal-delay-1">
+                            <div
+                                class="absolute left-4 lg:left-1/2 lg:top-10 w-4 h-4 rounded-full bg-subbetica-sand border-4 border-subbetica-navy z-10 transform -translate-x-1/2 lg:-translate-y-1/2 mt-1.5 lg:mt-0">
+                            </div>
+                            <div
+                                class="lg:mt-20 bg-white text-subbetica-navy p-4 rounded-xl border border-subbetica-sand shadow-md hover:border-subbetica-turquoise transition h-full flex flex-col">
+                                <div class="flex items-center gap-2 mb-1 justify-start lg:justify-center"><i
+                                        class="fas fa-mountain text-subbetica-turquoise"></i><span
+                                        class="text-xl font-black text-subbetica-navy">2024</span></div>
+                                <div class="text-subbetica-navy/60 text-xs font-bold uppercase mb-2 lg:text-center">
+                                    Segunda Edición</div>
+                                <div class="text-lg font-black text-subbetica-navy mb-3 lg:text-center">225 <span
+                                        class="text-xs font-normal text-subbetica-navy/60 block lg:inline">Participantes</span>
+                                </div>
+                                <div class="text-lg font-black text-subbetica-navy mb-3 lg:text-center">80% <span
+                                        class="text-xs font-normal text-subbetica-navy/60 block lg:inline">No
+                                        residentes</span></div>
+
+                            </div>
+                        </div>
+                        <!-- 2025 -->
+                        <div class="relative pl-12 lg:pl-0 reveal reveal-delay-2">
+                            <div
+                                class="absolute left-4 lg:left-1/2 lg:top-10 w-5 h-5 rounded-full bg-subbetica-turquoise border-4 border-subbetica-navy z-10 transform -translate-x-1/2 lg:-translate-y-1/2 mt-1 lg:mt-0">
+                            </div>
+                            <div
+                                class="lg:mt-20 bg-white text-subbetica-navy p-4 rounded-xl border border-subbetica-sand shadow-md hover:border-subbetica-turquoise transition h-full flex flex-col">
+                                <div class="flex items-center gap-2 mb-1 justify-start lg:justify-center"><i
+                                        class="fas fa-mountain text-subbetica-turquoise"></i><span
+                                        class="text-xl font-black text-subbetica-navy">20254</span></div>
+                                <div class="text-subbetica-turquoise text-xs font-bold uppercase mb-2 lg:text-center">
+                                    Tercera Edición</div>
+                                <div class="text-lg font-black text-subbetica-navy mb-3 lg:text-center">600 <span
+                                        class="text-xs font-normal text-subbetica-navy/60 block lg:inline">Participantes</span>
+                                </div>
+                                <div class="text-lg font-black text-subbetica-navy mb-3 lg:text-center">85% <span
+                                        class="text-xs font-normal text-subbetica-navy/60 block lg:inline">No
+                                        residentes</span></div>
+
+                            </div>
+                        </div>
+                        <!-- 2026 -->
+                        <div class="relative pl-12 lg:pl-0 reveal reveal-delay-3">
+                            <div
+                                class="absolute left-4 lg:left-1/2 lg:top-10 w-5 h-5 rounded-full bg-subbetica-turquoise border-4 border-subbetica-navy z-10 transform -translate-x-1/2 lg:-translate-y-1/2 mt-1 lg:mt-0">
+                            </div>
+                            <div
+                                class="lg:mt-20 bg-white text-subbetica-navy p-4 rounded-xl border border-subbetica-sand shadow-md hover:border-subbetica-turquoise transition h-full flex flex-col">
+                                <div class="flex items-center gap-2 mb-1 justify-start lg:justify-center"><i
+                                        class="fas fa-mountain text-subbetica-navy"></i><span
+                                        class="text-xl font-black text-subbetica-navy">2026</span></div>
+                                <div class="text-subbetica-turquoise text-xs font-bold uppercase mb-2 lg:text-center">
+                                    Cuarta Edición</div>
+                                <div class="text-lg font-black text-subbetica-navy mb-3 lg:text-center">745 <span
+                                        class="text-xs font-normal text-subbetica-navy/60 block lg:inline">Participantes</span>
+                                </div>
+                                <div class="text-lg font-black text-subbetica-navy mb-3 lg:text-center">82% <span
+                                        class="text-xs font-normal text-subbetica-navy/60 block lg:inline">No
+                                        residentes</span></div>
+
+                            </div>
+                        </div>
+                        <!-- 2027 -->
+                        <div class="relative pl-12 lg:pl-0 reveal reveal-delay-4">
+                            <div
+                                class="absolute left-4 lg:left-1/2 lg:top-10 w-6 h-6 rounded-full bg-subbetica-sand border-4 border-subbetica-navy z-10 transform -translate-x-1/2 lg:-translate-y-1/2 mt-0.5 lg:mt-0 shadow-md">
+                            </div>
+                            <div
+                                class="lg:mt-20 bg-white text-subbetica-turquoise p-4 rounded-xl border-2 border-subbetica-turquoise shadow-lg transition h-full flex flex-col">
+                                <div class="flex items-center gap-2 mb-1 justify-start lg:justify-center"><i
+                                        class="fas fa-mountain text-subbetica-turquoise"></i><span
+                                        class="text-xl font-black text-subbetica-turquoise">2027</span></div>
+                                <div class="text-subbetica-turquoise text-xs font-bold uppercase mb-2 lg:text-center">
+                                    Quinta Edición</div>
+                                <div class="text-xl font-black text-subbetica-turquoise mb-3 lg:text-center">1000 <span
+                                        class="text-xs font-normal text-subbetica-turquoise/60 block lg:inline">Participantes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMATO DEL EVENTO & SINERGIAS -->
+    <section class="py-20 bg-subbetica-sand/35" id="formato">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <div class="mb-10 reveal">
+                        <h2 class="text-3xl font-black uppercase text-subbetica-navy mb-2">Formato del <span
+                                class="text-subbetica-turquoise">Evento</span></h2>
+                        <div class="w-16 h-1 bg-subbetica-turquoise rounded-full"></div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-white border-l-4 border-subbetica-navy p-6 rounded-r-xl shadow-md reveal">
+                            <h4 class="text-xl font-bold uppercase text-subbetica-navy mb-2">Recorre el Camino
+                                Mozárabe de Santiago y la Vía Verde del Aceite</h4>
+                            <p class="text-subbetica-navy/80">Recorrido lineal atravesando enclaves
+                                emblemáticos de la Subbética Cordobesa, uniendo naturaleza, historia, patrimonio y deporte.</p>
+                        </div>
+                        <div
+                            class="bg-white border-l-4 border-subbetica-turquoise p-6 rounded-r-xl shadow-md reveal reveal-delay-1">
+                            <h4 class="text-xl font-bold uppercase text-subbetica-navy mb-2">Distancias para Todos los
+                                Perfiles</h4>
+                            <p class="text-subbetica-navy/80">Larga distancia (52K), Corta (15K) y
+                                Ruta Senderista Mozárabe (14K)</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="mb-10 reveal">
+                        <h2 class="text-3xl font-black uppercase text-subbetica-navy mb-2">Sinergias <span
+                                class="text-subbetica-turquoise">Estratégicas</span></h2>
+                        <div class="w-16 h-1 bg-subbetica-navy rounded-full"></div>
+                    </div>
+                    <div class="grid gap-4">
+                        <div
+                            class="group relative overflow-hidden rounded-xl bg-white p-6 shadow-md reveal flex items-center gap-6 border border-subbetica-navy/10">
+                            <div
+                                class="w-14 h-14 bg-subbetica-sand rounded-full flex items-center justify-center text-subbetica-navy text-2xl flex-shrink-0">
+                                <i class="fas fa-running"></i></div>
+                            <div>
+                                <h4 class="text-xl font-bold uppercase text-subbetica-navy">Deporte y Turismo de Naturaleza</h4>
+                                <p class="text-sm text-subbetica-navy/75">El turismo activo por excelencia con las pruebas de carreras en formatos individual, relevos y equipos hacen que la comarca se active ese fin de semana.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="group relative overflow-hidden rounded-xl bg-white p-6 shadow-md reveal reveal-delay-1 flex items-center gap-6 border border-subbetica-navy/10">
+                            <div
+                                class="w-14 h-14 bg-subbetica-turquoise/15 rounded-full flex items-center justify-center text-subbetica-turquoise text-2xl flex-shrink-0">
+                                <i class="fas fa-route"></i></div>
+                            <div>
+                                <h4 class="text-xl font-bold uppercase text-subbetica-navy">Identidad Mozárabe</h4>
+                                <p class="text-sm text-subbetica-navy/75">Conexión directa con el territorio, la cultura
+                                    andaluza y el tejido empresarial local.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VÍDEO PROMOCIONAL -->
+    <section class="py-20 bg-white" id="video">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-4xl font-black uppercase text-subbetica-navy mb-4">Siente la <span
+                        class="text-subbetica-turquoise">ESENCIA MOZÁRABE</span></h2>
+                <div class="w-24 h-1.5 bg-subbetica-sand mx-auto rounded-full border border-subbetica-navy/10"></div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=FT49Vm7-8bM" target="_blank" class="block">
+                <div
+                    class="max-w-4xl mx-auto relative rounded-2xl overflow-hidden shadow-2xl group cursor-pointer reveal reveal-delay-1 border-4 border-subbetica-sand">
+                    <div
+                        class="absolute inset-0 bg-subbetica-navy/40 group-hover:bg-subbetica-navy/20 transition duration-500 z-10 flex items-center justify-center">
+                        <div
+                            class="w-20 h-20 bg-subbetica-turquoise text-white rounded-full flex items-center justify-center transform group-hover:scale-110 transition duration-300 shadow-xl border-2 border-subbetica-sand">
+                            <i class="fas fa-play text-3xl ml-1.5"></i>
+                        </div>
+                    </div>
+                    <!-- Imagen original: video-bg.webp -->
+                    <img src="video-bg.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/1200x675/062744/fee5ce?text=VIDEO+OFICIAL+%7C+MARATON+SUBBETICO+MOZARABE';"
+                        alt="Vídeo Promocional Maratón Subbético Mozárabe"
+                        class="w-full h-auto object-cover aspect-video transform group-hover:scale-105 transition duration-700">
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- CARRUSEL DE FOTOS -->
+    <section class="py-12 bg-subbetica-sand/25 border-y border-subbetica-navy/10 overflow-hidden" id="carrusel">
+        <div class="container mx-auto px-6 text-center mb-8 reveal">
+            <h3 class="text-2xl font-black uppercase text-subbetica-navy mb-2">Galería de <span
+                    class="text-subbetica-turquoise">Momentos</span></h3>
+            <p class="text-subbetica-navy/70 text-sm font-semibold">Descubre los paisajes, la épica y el ambiente de
+                nuestras ediciones anteriores</p>
+        </div>
+        <div class="relative w-full overflow-hidden">
+            <div class="carousel-track">
+                <!-- Imágenes originales: 1.webp a 6.webp -->
+                <div
+                    class="w-72 h-48 mx-3 flex-shrink-0 rounded-xl overflow-hidden bg-white border border-subbetica-navy/10 shadow-md relative group">
+                    <img src="1.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x280/062744/fee5ce?text=Salida+Oficial';"
+                        alt="Edición Subbética 1"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div
+                    class="w-72 h-48 mx-3 flex-shrink-0 rounded-xl overflow-hidden bg-white border border-subbetica-navy/10 shadow-md relative group">
+                    <img src="2.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x280/1790b1/ffffff?text=Sierras+Subbeticas';"
+                        alt="Edición Subbética 2"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div
+                    class="w-72 h-48 mx-3 flex-shrink-0 rounded-xl overflow-hidden bg-white border border-subbetica-navy/10 shadow-md relative group">
+                    <img src="3.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x280/062744/1790b1?text=Camino+Mozarabe';"
+                        alt="Edición Subbética 3"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div
+                    class="w-72 h-48 mx-3 flex-shrink-0 rounded-xl overflow-hidden bg-white border border-subbetica-navy/10 shadow-md relative group">
+                    <img src="4.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x280/fee5ce/062744?text=Avituallamiento';"
+                        alt="Edición Subbética 4"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div
+                    class="w-72 h-48 mx-3 flex-shrink-0 rounded-xl overflow-hidden bg-white border border-subbetica-navy/10 shadow-md relative group">
+                    <img src="5.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x280/062744/fee5ce?text=Llegada+a+Meta';"
+                        alt="Edición Subbética 5"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div
+                    class="w-72 h-48 mx-3 flex-shrink-0 rounded-xl overflow-hidden bg-white border border-subbetica-navy/10 shadow-md relative group">
+                    <img src="6.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x280/1790b1/fee5ce?text=Entrega+de+Trofeos';"
+                        alt="Edición Subbética 6"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <!-- Duplicados para el bucle infinito continuo -->
+                <div
+                    class="w-72 h-48 mx-3 flex-shrink-0 rounded-xl overflow-hidden bg-white border border-subbetica-navy/10 shadow-md relative group">
+                    <img src="1.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x280/062744/fee5ce?text=Salida+Oficial';"
+                        alt="Edición Subbética 1"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div
+                    class="w-72 h-48 mx-3 flex-shrink-0 rounded-xl overflow-hidden bg-white border border-subbetica-navy/10 shadow-md relative group">
+                    <img src="2.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x280/1790b1/ffffff?text=Sierras+Subbeticas';"
+                        alt="Edición Subbética 2"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div
+                    class="w-72 h-48 mx-3 flex-shrink-0 rounded-xl overflow-hidden bg-white border border-subbetica-navy/10 shadow-md relative group">
+                    <img src="3.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x280/062744/1790b1?text=Camino+Mozarabe';"
+                        alt="Edición Subbética 3"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div
+                    class="w-72 h-48 mx-3 flex-shrink-0 rounded-xl overflow-hidden bg-white border border-subbetica-navy/10 shadow-md relative group">
+                    <img src="4.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x280/fee5ce/062744?text=Avituallamiento';"
+                        alt="Edición Subbética 4"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div
+                    class="w-72 h-48 mx-3 flex-shrink-0 rounded-xl overflow-hidden bg-white border border-subbetica-navy/10 shadow-md relative group">
+                    <img src="5.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x280/062744/fee5ce?text=Llegada+a+Meta';"
+                        alt="Edición Subbética 5"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div
+                    class="w-72 h-48 mx-3 flex-shrink-0 rounded-xl overflow-hidden bg-white border border-subbetica-navy/10 shadow-md relative group">
+                    <img src="6.webp"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x280/1790b1/fee5ce?text=Entrega+de+Trofeos';"
+                        alt="Edición Subbética 6"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TARIFAS -->
+    <section class="py-24 bg-white" id="tarifas">
+        <div class="container mx-auto px-4 lg:px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black uppercase text-subbetica-navy mb-4">Elige tu <span
+                        class="text-subbetica-turquoise">Plan</span></h2>
+                <div class="w-24 h-1.5 bg-subbetica-turquoise mx-auto rounded-full"></div>
+                <p class="mt-6 text-subbetica-navy/75 max-w-2xl mx-auto text-lg">Asocia tu marca a los valores del
+                    esfuerzo, el patrimonio natural y la popularidad del running. Diferentes niveles para maximizar tu
+                    retorno.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 max-w-7xl mx-auto">
+                <!-- EXCLUSIVE -->
+                <div
+                    class="bg-subbetica-navy text-white rounded-2xl border-2 border-subbetica-sand shadow-2xl flex flex-col pricing-card transition duration-300 reveal relative overflow-hidden transform lg:scale-105 z-10 lg:-translate-y-4">
+                    <div
+                        class="absolute top-0 inset-x-0 bg-subbetica-sand text-subbetica-navy text-center text-xs font-black py-1.5 uppercase tracking-widest">
+                        Max 1 Patrocinador
+                    </div>
+                    <div class="p-6 border-b border-white/15 text-center mt-5">
+                        <h3 class="text-2xl font-black uppercase text-subbetica-sand mb-1">Exclusive</h3>
+                        <p class="text-xs text-white/70">Patrocinador Principal</p>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <ul class="space-y-4 text-sm text-white/90">
+                            <li class="flex items-start text-subbetica-sand font-black"><i
+                                    class="fas fa-star text-subbetica-sand mt-1 mr-3"></i> Naming: "Maratón Subbético
+                                Mozárabe [Tu Marca]"</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                1 Representante en actos oficiales</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Logo DESTACADO en TODOS los soportes / Prendas</li>
+                            <li class="flex items-start text-subbetica-sand font-bold"><i
+                                    class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i> Logo DESTACADO en ARCO
+                                DE META DIGITAL</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Mención en TODAS las publicaciones Redes Sociales</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                STAND preferente en feria</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                LONA | BANDERA en zona de meta</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Logo en EMAIL confirmación inscripciones</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 mt-auto">
+                        <a href="mailto:rsrunningseries@gmail.com?subject=Informaci%C3%B3n%20Plan%20Exclusive"
+                            class="block w-full text-center bg-subbetica-sand hover:bg-white text-subbetica-navy font-black uppercase py-4 rounded-xl transition shadow-md">Solicitar
+                            información</a>
+                    </div>
+                </div>
+
+                <!-- PREMIUM -->
+                <div
+                    class="bg-white rounded-2xl border-2 border-subbetica-turquoise shadow-md flex flex-col pricing-card transition duration-300 reveal reveal-delay-1 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 inset-x-0 bg-subbetica-turquoise text-white text-center text-xs font-bold py-1.5 uppercase tracking-widest">
+                        Max 2 Patrocinadores
+                    </div>
+                    <div class="p-6 border-b border-subbetica-navy/10 text-center mt-5">
+                        <h3 class="text-xl font-black uppercase text-subbetica-turquoise mb-1">Premium</h3>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <ul class="space-y-4 text-sm text-subbetica-navy/80">
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                1 Representante en actos oficiales</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Logo GRANDE en TODOS los soportes / Prendas</li>
+                            <li class="flex items-start text-subbetica-navy font-bold"><i
+                                    class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i> Logo GRANDE en ARCO DE
+                                META DIGITAL</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Mención en TODAS las publicaciones Redes Sociales</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                STAND en feria</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                LONA | BANDERA en zona de meta</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Logo en EMAIL confirmación inscripciones</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 mt-auto">
+                        <a href="mailto:rsrunningseries@gmail.com?subject=Informaci%C3%B3n%20Plan%20Premium"
+                            class="block w-full text-center bg-subbetica-turquoise hover:bg-subbetica-navy text-white font-bold py-3 rounded-xl transition shadow-sm">Solicitar
+                            información</a>
+                    </div>
+                </div>
+
+                <!-- GOLD -->
+                <div
+                    class="bg-white rounded-2xl border border-subbetica-navy/15 shadow-md flex flex-col pricing-card transition duration-300 reveal reveal-delay-2 relative overflow-hidden">
+                    <div class="p-6 border-b border-subbetica-navy/10 text-center">
+                        <h3 class="text-xl font-black uppercase text-subbetica-navy mb-1">Gold</h3>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <ul class="space-y-4 text-sm text-subbetica-navy/80">
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                1 Representante en actos oficiales</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Logo MEDIANO en TODOS los soportes / Prendas</li>
+                            <li class="flex items-start text-subbetica-navy font-bold"><i
+                                    class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i> Logo MEDIANO en ARCO DE
+                                META DIGITAL</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Presencia en Redes Sociales</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                STAND en feria</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                LONA | BANDERA en zona de meta</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Logo en EMAIL confirmación</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 mt-auto">
+                        <a href="mailto:rsrunningseries@gmail.com?subject=Informaci%C3%B3n%20Plan%20Gold"
+                            class="block w-full text-center border-2 border-subbetica-navy text-subbetica-navy hover:bg-subbetica-navy hover:text-white font-bold py-3 rounded-xl transition">Solicitar
+                            información</a>
+                    </div>
+                </div>
+
+                <!-- SILVER -->
+                <div
+                    class="bg-white rounded-2xl border border-subbetica-navy/15 shadow-md flex flex-col pricing-card transition duration-300 reveal reveal-delay-3 relative overflow-hidden">
+                    <div class="p-6 border-b border-subbetica-navy/10 text-center">
+                        <h3 class="text-xl font-black uppercase text-subbetica-navy/80 mb-1">Silver</h3>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <ul class="space-y-4 text-sm text-subbetica-navy/80">
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Logo MEDIANO en cartelería</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Logo en ARCO DE META DIGITAL</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Publicación específica en redes sociales</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                STAND en feria</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 mt-auto">
+                        <a href="mailto:rsrunningseries@gmail.com?subject=Informaci%C3%B3n%20Plan%20Silver"
+                            class="block w-full text-center border-2 border-subbetica-turquoise text-subbetica-turquoise hover:bg-subbetica-turquoise hover:text-white font-bold py-3 rounded-xl transition">Solicitar
+                            información</a>
+                    </div>
+                </div>
+
+                <!-- COLABORADOR -->
+                <div
+                    class="bg-subbetica-sand/20 rounded-2xl border border-subbetica-navy/15 shadow-md flex flex-col pricing-card transition duration-300 reveal reveal-delay-4 relative overflow-hidden">
+                    <div class="p-6 border-b border-subbetica-navy/10 text-center">
+                        <h3 class="text-lg font-black uppercase text-subbetica-navy mb-1">Colaborador</h3>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <ul class="space-y-4 text-sm text-subbetica-navy/80">
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Logo PEQUEÑO en cartelería</li>
+                            <li class="flex items-start"><i class="fas fa-check text-subbetica-turquoise mt-1 mr-3"></i>
+                                Publicación específica en redes sociales</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 mt-auto">
+                        <a href="mailto:rsrunningseries@gmail.com?subject=Informaci%C3%B3n%20Plan%20Colaborador"
+                            class="block w-full text-center bg-subbetica-sand hover:bg-subbetica-navy hover:text-white text-subbetica-navy font-bold py-3 rounded-xl transition">Solicitar
+                            información</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CTA -->
+    <footer
+        class="bg-subbetica-navy border-t-8 border-subbetica-turquoise py-14 relative overflow-hidden text-center text-white">
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-3xl md:text-5xl font-black uppercase mb-6 drop-shadow-md">¿Listo para hacer historia en la
+                <span class="text-subbetica-sand">Subbética</span>?</h2>
+            <p class="text-base text-subbetica-sand/90 mb-8 font-semibold max-w-xl mx-auto">Contacta ahora con nuestro
+                equipo de patrocinios y asegura el espacio para tu marca en la Maratón Subbético Mozárabe.</p>
+            <div class="flex flex-wrap justify-center gap-4 mb-10">
+                <a href="mailto:rsrunningseries@gmail.com"
+                    class="bg-subbetica-sand text-subbetica-navy hover:bg-white font-black uppercase px-8 py-4 rounded-xl shadow-lg transition duration-300">
+                    <i class="fas fa-envelope mr-2"></i> Contactar por Email
+                </a>
+                <a href="https://wa.me/+34651533735" target="_blank"
+                    class="bg-subbetica-turquoise text-white hover:bg-white hover:text-subbetica-navy font-black uppercase px-8 py-4 rounded-xl shadow-lg transition duration-300">
+                    <i class="fab fa-whatsapp mr-2"></i> Hablar por WhatsApp
+                </a>
+            </div>
+            <div class="mt-8 text-sm font-medium text-white/60">&copy; 2027 Maratón Subbético Mozárabe. Todos los
+                derechos reservados.</div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT ANIMACIONES DE SCROLL -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+            const revealObserver = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                });
+            }, revealOptions);
+            revealElements.forEach(el => revealObserver.observe(el));
+        });
+    </script>
+</body>
+
+</html>
